@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Type {
+  OPEN_SPACE
+  BUREAU_PRIVE
+  SALLE_REUNION
+  CABINE
+}
+
+model User {
+  id        String  @id @unique @default(cuid())
+  name      String  @db.VarChar(50)
+  surname   String  @db.VarChar(50)
+  email     String  @unique @db.VarChar(50)
+  password  String  @db.VarChar(50)
+
+  bookings Booking[]
+  @@map("users")
+}
+
+model Space {
+  id          String  @id @default(cuid())
+  name        String  @db.VarChar(50)
+  description String  @db.VarChar(500)
+  capacity    Int
+  type        Type
+
+  bookings Booking[]
+  @@map("spaces")
+}
+
+model Booking {
+  id          String    @id @default(cuid())
+  date        DateTime  @default(now())
+  start       DateTime
+  end         DateTime
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  space       Space     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  spaceId     String
+
+  @@map("bookings")
+}
