@@ -1,0 +1,87 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: ECF_Kairos
+meta:
+  id: wrk_e90288a8efb54cce9ccc0c96c0fc4b9f
+  created: 1774614825546
+  modified: 1774614825546
+  description: ""
+collection:
+  - name: auth
+    meta:
+      id: fld_9fd410bb9e4b45898062291fabcf1a7e
+      created: 1774614843332
+      modified: 1774618553971
+      sortKey: -1774614843332
+      description: ""
+    children:
+      - url: http://localhost:3000/api/auth/all
+        name: Récupères tout les utilisateurs
+        meta:
+          id: req_455ef8f7d0c7423f9dbbae2b51d529ba
+          created: 1774614853855
+          modified: 1774614913608
+          isPrivate: false
+          description: ""
+          sortKey: -1774614853855
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/auth/sign-up
+        name: Inscription d'un nouveau membre
+        meta:
+          id: req_10408064124d4097a702c7acbfb50dd9
+          created: 1774614924433
+          modified: 1774627208248
+          isPrivate: false
+          description: ""
+          sortKey: -1774614924433
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Test4",
+            	"surname": "dupont",
+            	"email": "test4@mail.com",
+            	"password" : "azerty"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_bc3d311b4d0caff28a1a722bf984df74ffe419b4
+    created: 1774614825587
+    modified: 1774614825587
+environments:
+  name: Base Environment
+  meta:
+    id: env_bc3d311b4d0caff28a1a722bf984df74ffe419b4
+    created: 1774614825557
+    modified: 1774614825557
+    isPrivate: false
